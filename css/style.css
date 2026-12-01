@@ -1,3 +1,6 @@
+[hidden] {
+  display: none !important;
+}
 :root{
   --blush:#f9d9e1;--cream:#fff6ee;--rose:#ea7fa0;--rose-d:#c94f78;--lav:#d3c2f2;--gold:#d9ae5f;--plum:#4b2b47;
   --s:clamp(140px,40vw,220px);--h:calc(var(--s)*.8);--lh:calc(var(--s)*.22);--lw:calc(var(--s)*1.1);
