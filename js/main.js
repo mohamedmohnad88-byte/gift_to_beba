@@ -9,7 +9,7 @@
    ========================================================== */
 const CONFIG = {
   START_TIME_SECONDS: 0,
-  AUDIO_SRC: 'assets/however-far-away.mp3',
+  AUDIO_SRC: 'assets/However far away.m4a',
   VOLUME: 0.7,
   FADE_IN_MS: 2200,
   TRACK_TITLE: 'However Far Away'
@@ -117,6 +117,31 @@ const fx = (() => {
   function frame(now) {
     const dt = Math.min((now - last) / 1000 || 0, .05); last = now;
     ctx.clearRect(0, 0, W, H);
+    
+    // Audio Visualizer wave
+    if (typeof analyser !== 'undefined' && analyser && !audio.paused) {
+      analyser.getByteFrequencyData(dataArray);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(234, 127, 160, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      const sliceWidth = W / dataArray.length;
+      let x = 0;
+      for (let i = 0; i < dataArray.length; i++) {
+        const v = dataArray[i] / 255.0;
+        const y = H - (v * 80);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+        x += sliceWidth;
+      }
+      ctx.lineTo(W, H);
+      ctx.lineTo(0, H);
+      ctx.fillStyle = 'rgba(249, 217, 225, 0.08)';
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
     // ambient twinkles
     const T = now / 1000;
     for (const s of stars) {
@@ -154,7 +179,20 @@ const fx = (() => {
 /* ---------- Music ---------- */
 const audio = $('#music'), player = $('#player'), pbtn = $('#pbtn'), picon = $('#picon'), pnote = $('#pnote'), pvol = $('#pvol');
 let target = CONFIG.VOLUME, fadeId = 0, started = false;
+let audioCtx, analyser, dataArray;
 $('#ptitle').textContent = CONFIG.TRACK_TITLE; pvol.value = target; audio.src = CONFIG.AUDIO_SRC; audio.volume = target;
+
+function setupAudio() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const source = audioCtx.createMediaElementSource(audio);
+  analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 256;
+  source.connect(analyser);
+  analyser.connect(audioCtx.destination);
+  dataArray = new Uint8Array(analyser.frequencyBinCount);
+}
+
 const note = t => { pnote.textContent = t || ''; };
 const ICON_PLAY = 'M8 5v14l11-7z', ICON_PAUSE = 'M7 5h4v14H7zM13 5h4v14h-4z';
 const setPlaying = p => { picon.setAttribute('d', p ? ICON_PAUSE : ICON_PLAY); pbtn.setAttribute('aria-label', p ? 'Pause music' : 'Play music'); };
@@ -178,6 +216,8 @@ audio.addEventListener('play', () => setPlaying(true));
 audio.addEventListener('pause', () => setPlaying(false));
 audio.addEventListener('ended', () => { seekStart(); if (!CONFIG.START_TIME_SECONDS) audio.currentTime = 0; audio.play().catch(playError); });
 function startMusic() {              // called straight from the tap, so mobile autoplay rules allow it
+  setupAudio();
+  if (audioCtx && audioCtx.state === 'suspended') { audioCtx.resume(); }
   player.hidden = false; started = true; seekStart();
   const p = audio.play();
   if (p) p.then(() => { note(''); fadeIn(); }).catch(playError);
