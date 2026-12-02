@@ -1,15 +1,11 @@
 موقع هدية بيبا
 
-ترتيب الملفات مهم جدًا:
+الملفات (الأسماء حساسة لحالة الأحرف):
 index.html
 css/style.css
 js/main.js
-assets/beba-photo.jpg
+assets/beba_photo.png
 assets/however-far-away.mp3
+assets/fonts/ (الخطوط)
 
-الملفات الثلاثة الأساسية جاهزة. لإكمال الموقع:
-1) ضع صورة بيبا داخل assets وسمّها beba-photo.jpg
-2) ضع ملف الموسيقى الذي تملك حق استخدامه داخل assets وسمّه however-far-away.mp3
-3) ارفع محتويات مجلد beba-gift-site إلى مستودع GitHub Pages.
-
-ملاحظة: الموقع يستخدم مسارات نسبية، وأسماء الملفات حساسة لحالة الأحرف.
+للنشر: ارفع كل الملفات لجذر الريبو (main)، ثم Settings > Pages > Deploy from branch > main / root.
