@@ -35,13 +35,13 @@ function start() {
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x1d0b26, 5.5, 13);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 40);
-  camera.position.set(0, 1.5, 3.95);
+  camera.position.set(0, 1.08, 3.55);
 
   /* ---------- lights ---------- */
   scene.add(new THREE.HemisphereLight(0x9c7ad0, 0x2a1030, 1.15));
   const key = new THREE.DirectionalLight(0xffe3ec, 1.5); key.position.set(2.2, 4, 2.6); scene.add(key);
   const rim = new THREE.DirectionalLight(0xc79bff, 0.85); rim.position.set(-3, 2.2, -2.5); scene.add(rim);
-  const warm = new THREE.PointLight(0xffb8d2, 3.2, 9, 2); warm.position.set(0.1, 1.1, 1.5); scene.add(warm);
+  const warm = new THREE.PointLight(0xffb8d2, 3.6, 10, 2); warm.position.set(0.1, 1.2, 1.9); scene.add(warm);
 
   /* ---------- helpers ---------- */
   const mat = (color, opts = {}) => new THREE.MeshStandardMaterial({
@@ -489,8 +489,8 @@ function start() {
     const px = pointer.active ? pointer.nx : Math.sin(t * 0.25) * 0.35;
     const py = pointer.active ? pointer.ny : Math.cos(t * 0.2) * 0.25;
     camera.position.x = damp(camera.position.x, px * 0.28, 2.2, dt);
-    camera.position.y = damp(camera.position.y, 1.5 - py * 0.12, 2.2, dt);
-    camera.lookAt(0, 0.42, 0);
+    camera.position.y = damp(camera.position.y, 1.08 - py * 0.1, 2.2, dt);
+    camera.lookAt(0, 0.38, 0);
 
     warm.intensity = 2.9 + Math.sin(t * 0.9) * 0.35;
     renderer.render(scene, camera);
