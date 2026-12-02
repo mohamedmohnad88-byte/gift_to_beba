@@ -77,16 +77,14 @@ function start() {
   /* ---------- grass ---------- */
   const GN = 300, gg = new THREE.ConeGeometry(0.007, 0.17, 3, 1);
   gg.translate(0, 0.085, 0);
-  const grass = new THREE.InstancedMesh(gg, mat(0xffffff, { flat: true, ei: 0.45, rough: 1 }), GN);
+  const grass = new THREE.InstancedMesh(gg, mat(0x6f8f74, { flat: true, ei: 0.55, rough: 1 }), GN);
   grass.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   const d0 = new THREE.Object3D();
   const blades = [];
   for (let i = 0; i < GN; i++) {
     const a = rnd(0, Math.PI * 2), r = 1.15 + Math.sqrt(Math.random()) * 3.6;
     blades.push({ x: Math.cos(a) * r, z: Math.sin(a) * r * 0.78, s: rnd(0.5, 1.25), rot: rnd(0, 6.3), ph: rnd(0, 6.3), lean: rnd(-0.22, 0.22) });
-    grass.setColorAt(i, new THREE.Color().setHSL(rnd(0.32, 0.44), 0.42, rnd(0.42, 0.6)));
   }
-  grass.instanceColor.needsUpdate = true;
   scene.add(grass);
 
   /* ---------- flowers ---------- */
@@ -356,13 +354,17 @@ function start() {
       tx = p.target.x; tz = p.target.z;
     }
     const dx = tx - p.pos.x, dz = tz - p.pos.z, d = Math.hypot(dx, dz);
+    let want;
     if (d > 0.06) {
       const step = Math.min(p.speed * dt, d);
       p.pos.x += (dx / d) * step; p.pos.z += (dz / d) * step;
-      const want = Math.atan2(dx, dz);
-      let diff = ((want - p.facing + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-      p.facing += diff * Math.min(1, dt * 6);
+      want = Math.atan2(dx, dz);
+    } else {
+      // standing still: look at whoever is watching
+      want = pointer.active ? Math.atan2(pointer.x - p.pos.x, pointer.z - p.pos.z) : Math.atan2(-p.pos.x, 2.4 - p.pos.z);
     }
+    let diff = ((want - p.facing + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    p.facing += diff * Math.min(1, dt * (d > 0.06 ? 6 : 2.2));
     // hop cycle: bunnies hop, cats step
     let y = 0, squash = 1;
     if (p.kind === 'bunny') {
