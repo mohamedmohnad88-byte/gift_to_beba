@@ -167,11 +167,12 @@ function start() {
     const head = new THREE.Group(); head.position.set(0, 0.44, 0.08); g.add(head);
     const skull = new THREE.Mesh(new THREE.SphereGeometry(0.165, 24, 18), m);
     skull.scale.set(1.05, 0.95, 1); head.add(skull);
+    const eyes = [];
     [-1, 1].forEach(s => {
       const ear = new THREE.Mesh(new THREE.ConeGeometry(0.062, 0.13, 4), m);
       ear.position.set(s * 0.09, 0.15, 0); ear.rotation.y = Math.PI / 4; ear.rotation.z = -s * 0.2; head.add(ear);
       const eye = new THREE.Mesh(new THREE.SphereGeometry(0.031, 14, 12), dark);
-      eye.position.set(s * 0.066, 0.015, 0.145); head.add(eye);
+      eye.position.set(s * 0.066, 0.015, 0.145); head.add(eye); eyes.push(eye);
       const glint = new THREE.Mesh(new THREE.SphereGeometry(0.01, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
       glint.position.set(s * 0.066 + 0.01, 0.03, 0.168); head.add(glint);
     });
@@ -188,7 +189,7 @@ function start() {
       const paw = new THREE.Mesh(new THREE.SphereGeometry(0.062, 12, 10), m);
       paw.position.set(s * 0.1, 0.05, 0.16); paw.scale.set(1, 0.7, 1.3); g.add(paw);
     });
-    return { g, head, tailG, kind: 'cat' };
+    return { g, head, tailG, eyes, kind: 'cat' };
   }
 
   const pets = [];
@@ -388,7 +389,7 @@ function start() {
     if (p.blinkT < 0) { p.blinkT = rnd(2.2, 6.5); p.blinking = 0.16; }
     if (p.blinking > 0) p.blinking -= dt;
     const eyeY = p.blinking > 0 ? 0.12 : 1;
-    p.eyes.forEach(e => { e.scale.y = damp(e.scale.y, eyeY, 22, dt); });
+    (p.eyes || []).forEach(e => { e.scale.y = damp(e.scale.y, eyeY, 22, dt); });
   }
 
   function frame() {
@@ -479,4 +480,4 @@ function start() {
 
   window.__garden = { ready: true, pets: pets.length };
   frame();
-                                  }
+}
