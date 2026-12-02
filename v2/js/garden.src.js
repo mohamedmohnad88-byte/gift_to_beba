@@ -35,7 +35,7 @@ function start() {
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x1d0b26, 5.5, 13);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 40);
-  camera.position.set(0, 1.55, 4.15);
+  camera.position.set(0, 1.5, 3.95);
 
   /* ---------- lights ---------- */
   scene.add(new THREE.HemisphereLight(0x9c7ad0, 0x2a1030, 1.15));
@@ -75,16 +75,16 @@ function start() {
   pool.rotation.x = -Math.PI / 2; pool.position.y = 0.004; scene.add(pool);
 
   /* ---------- grass ---------- */
-  const GN = 300, gg = new THREE.ConeGeometry(0.022, 0.3, 4, 1);
+  const GN = 260, gg = new THREE.ConeGeometry(0.017, 0.24, 4, 1);
   gg.translate(0, 0.15, 0);
   const grass = new THREE.InstancedMesh(gg, mat(0x4d2d56, { flat: true, ei: 0.3 }), GN);
   grass.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   const d0 = new THREE.Object3D();
   const blades = [];
   for (let i = 0; i < GN; i++) {
-    const a = rnd(0, Math.PI * 2), r = Math.sqrt(Math.random()) * 4.6;
+    const a = rnd(0, Math.PI * 2), r = 0.85 + Math.sqrt(Math.random()) * 3.9;
     blades.push({ x: Math.cos(a) * r, z: Math.sin(a) * r * 0.75, s: rnd(0.6, 1.5), rot: rnd(0, 6.3), ph: rnd(0, 6.3), lean: rnd(-0.18, 0.18) });
-    grass.setColorAt(i, new THREE.Color().setHSL(rnd(0.78, 0.86), 0.32, rnd(0.2, 0.34)));
+    grass.setColorAt(i, new THREE.Color().setHSL(rnd(0.31, 0.42), 0.34, rnd(0.26, 0.4)));
   }
   grass.instanceColor.needsUpdate = true;
   scene.add(grass);
@@ -203,19 +203,27 @@ function start() {
       hopT: 0, hopDur: 0.7, blinkT: rnd(1.5, 5), blinking: 0, baseScale: scale, twitch: rnd(2, 6), twitchT: 0
     });
   }
-  addPet(bunny(0xf7ece0), -0.85, 0.15, 1, 0.5);
-  addPet(bunny(0xf0d9d2), 0.95, -0.15, 0.88, 0.42);
-  addPet(cat(0xe8a86e), 0.15, 0.55, 1.05, 0.34, 0.9);
-  addPet(cat(0xb9b3c8), -0.35, -0.5, 0.95, 0.3, 0.9);
+  addPet(bunny(0xf7ece0), -0.95, 0.2, 1.18, 0.5);
+  addPet(bunny(0xf0d9d2), 0.55, 0.5, 1.05, 0.42);
+  addPet(cat(0xe8a86e), 0.1, -0.45, 1.22, 0.34, 0.9);
+  addPet(cat(0xb9b3c8), 1.65, -0.4, 1.1, 0.3, 0.9);
 
   /* ---------- props: a book and a cup ---------- */
   const props = new THREE.Group(); props.position.set(1.55, 0, -0.75); props.rotation.y = -0.5; scene.add(props);
   const cover = mat(0x8c4a6e, { rough: 0.75, ei: 0.3 });
   const pages = mat(0xf7ede3, { rough: 0.95, ei: 0.35 });
-  const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.05, 0.42), cover); props.add(b1);
-  const pg = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.03, 0.38), pages); pg.position.y = 0.04; props.add(pg);
-  const coverTop = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.04, 0.42), cover); coverTop.position.y = 0.07; props.add(coverTop);
+  const spine = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.055, 0.44), cover); spine.position.y = 0.03; props.add(spine);
+  [-1, 1].forEach(s => {
+    const cv = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.02, 0.44), cover);
+    cv.position.set(s * 0.17, 0.02, 0); cv.rotation.z = -s * 0.1; props.add(cv);
+    const pp = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.026, 0.41), pages);
+    pp.position.set(s * 0.17, 0.042, 0); pp.rotation.z = -s * 0.1; props.add(pp);
+  });
   props.position.y = 0.03;
+  const moon = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 18), new THREE.MeshBasicMaterial({ color: 0xfdf1de }));
+  moon.position.set(-2.9, 3.1, -5.2); scene.add(moon);
+  const moonGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, 'rgba(255,240,220,.85)'], [0.35, 'rgba(255,215,230,.35)'], [1, 'rgba(255,200,220,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  moonGlow.position.copy(moon.position); moonGlow.scale.setScalar(3.4); scene.add(moonGlow);
   const cup = new THREE.Group(); cup.position.set(-0.72, 0, -0.15); props.add(cup);
   const cupBody = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.075, 0.16, 20), mat(0xf7ede3, { rough: 0.5, ei: 0.4 }));
   cupBody.position.y = 0.08; cup.add(cupBody);
@@ -467,7 +475,7 @@ function start() {
     const px = pointer.active ? pointer.nx : Math.sin(t * 0.25) * 0.35;
     const py = pointer.active ? pointer.ny : Math.cos(t * 0.2) * 0.25;
     camera.position.x = damp(camera.position.x, px * 0.28, 2.2, dt);
-    camera.position.y = damp(camera.position.y, 1.55 - py * 0.12, 2.2, dt);
+    camera.position.y = damp(camera.position.y, 1.5 - py * 0.12, 2.2, dt);
     camera.lookAt(0, 0.42, 0);
 
     warm.intensity = 2.9 + Math.sin(t * 0.9) * 0.35;
