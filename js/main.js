@@ -7,7 +7,7 @@
    ========================================================== */
 const CONFIG = {
   START_TIME_SECONDS: 0,
-  AUDIO_SRC: 'assets/however-far-away.mp3',
+  AUDIO_SRC: 'assets/However%20far%20away.m4a',
   VOLUME: 0.7,
   FADE_IN_MS: 2600,
   TRACK_TITLE: 'However Far Away'
