@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A little surprise for you, Beba ♡</title>
+<meta name="description" content="A little surprise for Beba.">
+<meta name="theme-color" content="#14081a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314081a'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f4b6cb'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=6.0">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="is-closed">
+
+<!-- Shared SVG art: satin bow + petal -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-sat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3ea"/><stop offset=".45" stop-color="#f3c3d3"/><stop offset="1" stop-color="#b9577f"/></linearGradient>
+    <linearGradient id="g-sat2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3ea"/><stop offset=".5" stop-color="#e9a9c0"/><stop offset="1" stop-color="#9c3f68"/></linearGradient>
+    <symbol id="bow" viewBox="0 0 120 80">
+      <path d="M60 46 C36 2 3 6 7 38 C10 66 42 60 60 46Z" fill="url(#g-sat)"/>
+      <path d="M60 46 C84 2 117 6 113 38 C110 66 78 60 60 46Z" fill="url(#g-sat2)"/>
+      <path d="M52 46 C34 22 17 22 16 36" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M68 46 C86 22 103 22 104 36" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M56 52 C48 66 40 74 30 78 L40 66 L38 78 C52 70 58 62 62 52Z" fill="#d98aa8"/>
+      <path d="M64 52 C72 66 80 74 90 78 L80 66 L82 78 C68 70 62 62 58 52Z" fill="#e9a9c0"/>
+      <rect x="50" y="36" width="20" height="20" rx="9" fill="#efb5c9"/>
+      <ellipse cx="56" cy="42" rx="4" ry="3" fill="#fff" opacity=".5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Atmosphere -->
+<div class="atmos" aria-hidden="true">
+  <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+  <i class="vignette"></i><i class="grain"></i>
+</div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- Opening: the gift -->
+<main id="intro">
+  <p class="eyebrow">a little surprise</p>
+  <h1 class="title" id="title">A little surprise<br>for you, Beba ♡</h1>
+  <div class="scene" id="scene">
+    <div class="spot" aria-hidden="true"></div>
+    <div class="giftwrap" id="gift" aria-hidden="true">
+      <div class="beam" id="beam"></div>
+      <div class="gshadow"></div>
+      <div class="gift" id="box"></div>
+      <div class="tail" id="tail"></div>
+    </div>
+  </div>
+  <button class="open" id="openbtn" type="button"><span class="ol"><b>Open your gift</b><i aria-hidden="true"></i></span></button>
+</main>
+
+<!-- Reveal -->
+<div id="reveal" hidden>
+  <header class="hero">
+    <p class="eyebrow">a little surprise for you</p>
+    <h2 class="hname">Beba</h2>
+    <span class="rule" aria-hidden="true"></span>
+    <button class="scue" id="scue" type="button" aria-label="Scroll to the photo"><em>scroll</em><i></i></button>
+  </header>
+
+  <div class="l pwrap">
+  <figure class="portrait" id="portrait">
+    <div class="aura"></div>
+    <div class="frame" id="frame">
+      <div class="glass-frame">
+        <div class="mat">
+          <img src="../assets/beba_photo.png" alt="Beba" width="1254" height="1254" decoding="async">
+          <span class="shine"></span>
+        </div>
+      </div>
+    </div>
+  </figure>
+  </div>
+
+  <!-- Add real memories here later, e.g. <p class="l" style="--i:N">...</p>. Nothing invented on purpose. -->
+  <article class="letter" id="letter">
+    <p class="to l">To Beba ♡</p>
+    <p class="l">A little corner filled with flowers, stars, and beautiful things.</p>
+    <p class="l">I hope every day brings you a new reason to smile.</p>
+    <p class="l">You deserve all the beautiful little things in this world.</p>
+    <p class="with l">With care ♡</p>
+  </article>
+
+  <!-- 1 · the little garden: bunnies + cats that follow her finger -->
+  <section class="band" id="garden">
+    <p class="eyebrow">the little garden</p>
+    <h3 class="band-title">They've been waiting for you</h3>
+    <p class="band-sub">Move your finger, or your cursor, and the bunnies and the cats come closer. Tap the grass and they'll hop.</p>
+    <div class="stage" id="gardenStage">
+      <canvas id="gardenCanvas" aria-label="A small meadow with two bunnies, two cats and flowers"></canvas>
+      <div class="stage-hint" id="gardenHint">tap the grass ♡</div>
+      <div class="stage-fallback" id="gardenFallback" hidden>
+        <svg viewBox="0 0 320 200" role="img" aria-label="Two bunnies, a cat and flowers in a meadow">
+          <defs>
+            <radialGradient id="fb-sky" cx="50%" cy="10%" r="90%"><stop offset="0" stop-color="#4a2358"/><stop offset="1" stop-color="#1b0a24"/></radialGradient>
+            <linearGradient id="fb-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d2145"/><stop offset="1" stop-color="#25112e"/></linearGradient>
+          </defs>
+          <rect width="320" height="200" fill="url(#fb-sky)"/>
+          <circle cx="262" cy="34" r="16" fill="#f7e3c8" opacity=".55"/>
+          <path d="M0 132 Q80 118 160 130 T320 126 L320 200 L0 200Z" fill="url(#fb-grass)"/>
+          <g fill="#f6ead9">
+            <ellipse cx="96" cy="150" rx="22" ry="18"/><circle cx="96" cy="128" r="14"/>
+            <ellipse cx="86" cy="110" rx="5" ry="13" transform="rotate(-12 86 110)"/><ellipse cx="106" cy="110" rx="5" ry="13" transform="rotate(12 106 110)"/>
+            <circle cx="92" cy="127" r="1.8" fill="#2a1030"/><circle cx="100" cy="127" r="1.8" fill="#2a1030"/>
+          </g>
+          <g fill="#efe0d0">
+            <ellipse cx="150" cy="158" rx="18" ry="14"/><circle cx="150" cy="140" r="11"/>
+            <ellipse cx="142" cy="126" rx="4" ry="10" transform="rotate(-14 142 126)"/><ellipse cx="158" cy="126" rx="4" ry="10" transform="rotate(14 158 126)"/>
+            <circle cx="147" cy="139" r="1.5" fill="#2a1030"/><circle cx="153" cy="139" r="1.5" fill="#2a1030"/>
+          </g>
+          <g fill="#e8a86e">
+            <ellipse cx="212" cy="156" rx="20" ry="15"/><circle cx="212" cy="136" r="12"/>
+            <path d="M203 128 l4 -10 l5 8Z"/><path d="M221 128 l-4 -10 l-5 8Z"/>
+            <circle cx="208" cy="135" r="1.6" fill="#2a1030"/><circle cx="216" cy="135" r="1.6" fill="#2a1030"/>
+            <path d="M232 150 q14 -6 10 -20" fill="none" stroke="#e8a86e" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g stroke="#8f6a9e" stroke-width="1.6" stroke-linecap="round" opacity=".8">
+            <path d="M40 168 q0 -14 0 -20"/><path d="M268 164 q0 -12 0 -18"/><path d="M132 176 q0 -12 0 -16"/>
+          </g>
+          <g fill="#f2b3c8"><circle cx="40" cy="146" r="5"/><circle cx="268" cy="144" r="4.5"/><circle cx="132" cy="158" r="4"/></g>
+          <g fill="#cdb8f0"><circle cx="58" cy="172" r="4"/><circle cx="246" cy="176" r="4.5"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · her corner: books, coffee, and a hidden door -->
+  <section class="band nook" id="nook">
+    <p class="eyebrow">for the girl with a book and a cup</p>
+    <h3 class="band-title">Your corner</h3>
+    <div class="nook-art" aria-hidden="true">
+      <svg viewBox="0 0 300 210" role="img" aria-label="A stack of books, a cup of coffee and a candle">
+        <defs>
+          <linearGradient id="nk-glow" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f2b3c8" stop-opacity=".35"/><stop offset="1" stop-color="#f2b3c8" stop-opacity="0"/></linearGradient>
+        </defs>
+        <ellipse cx="150" cy="186" rx="118" ry="16" fill="#1b0a24" opacity=".55"/>
+        <rect x="52" y="152" width="112" height="16" rx="4" fill="#7c3f6a"/>
+        <rect x="60" y="136" width="118" height="16" rx="4" fill="#9b5a86"/>
+        <rect x="48" y="120" width="104" height="16" rx="4" fill="#c47fa4"/>
+        <rect x="66" y="106" width="96" height="14" rx="4" fill="#e0a9bf"/>
+        <g>
+          <path d="M196 154 h44 a6 6 0 0 1 6 6 v14 a10 10 0 0 1 -10 10 h-36 a10 10 0 0 1 -10 -10 v-14 a6 6 0 0 1 6 -6Z" fill="#f7ede3"/>
+          <path d="M246 160 q14 2 14 12 t-14 10" fill="none" stroke="#f7ede3" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="218" cy="155" rx="22" ry="5" fill="#6b3b2e"/>
+        </g>
+        <g class="steam" stroke="#f7ede3" stroke-width="2" fill="none" stroke-linecap="round" opacity=".45">
+          <path d="M210 148 q-6 -10 0 -18 q6 -8 0 -16"/>
+          <path d="M224 148 q6 -10 0 -18 q-6 -8 0 -16"/>
+        </g>
+        <g>
+          <rect x="252" y="132" width="18" height="38" rx="4" fill="#efe0d0"/>
+          <rect x="255" y="126" width="12" height="8" rx="2" fill="#f7ede3"/>
+          <path d="M261 126 q-6 -14 0 -22 q6 8 0 22Z" fill="#f2b3c8" opacity=".85"/>
+        </g>
+        <ellipse cx="261" cy="106" rx="42" ry="46" fill="url(#nk-glow)"/>
+        <ellipse cx="218" cy="128" rx="34" ry="30" fill="url(#nk-glow)"/>
+      </svg>
+    </div>
+    <p class="l">A stack of books, a cup still warm, and an hour that belongs to no one else.</p>
+    <p class="l">Some people need the whole world. You only ever needed a page and a quiet room.</p>
+    <p class="l">So I made you one.</p>
+    <div class="door-wrap">
+      <a class="door" id="door" href="artdeco.html">
+        <span class="door-gem" aria-hidden="true">✦</span>
+        <span class="door-label">click me</span>
+      </a>
+      <p class="door-whisper">there's a room behind this one</p>
+    </div>
+  </section>
+
+  <!-- 3 · however far away -->
+  <section class="band faraway" id="faraway">
+    <p class="eyebrow">however far away</p>
+    <h3 class="band-title">Still in the room with you</h3>
+    <div class="thread" aria-hidden="true">
+      <svg viewBox="0 0 300 120" role="img" aria-label="Two hearts joined by a thin thread of light">
+        <defs>
+          <linearGradient id="th-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2b3c8"/><stop offset=".5" stop-color="#f7ede3"/><stop offset="1" stop-color="#cdb8f0"/></linearGradient>
+        </defs>
+        <path id="thPath" d="M38 66 C 96 18, 204 114, 262 66" fill="none" stroke="url(#th-line)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 6" opacity=".85"/>
+        <g fill="#f2b3c8"><path d="M38 78 c-9 -9 -14 -14 -14 -21 a8 8 0 0 1 14 -4 a8 8 0 0 1 14 4 c0 7 -5 12 -14 21Z"/></g>
+        <g fill="#cdb8f0"><path d="M262 78 c-9 -9 -14 -14 -14 -21 a8 8 0 0 1 14 -4 a8 8 0 0 1 14 4 c0 7 -5 12 -14 21Z"/></g>
+        <g fill="#f7ede3" opacity=".8"><circle cx="86" cy="44" r="1.4"/><circle cx="150" cy="66" r="1.6"/><circle cx="214" cy="90" r="1.4"/><circle cx="120" cy="86" r="1.1"/><circle cx="184" cy="46" r="1.1"/></g>
+      </svg>
+    </div>
+    <p class="l">Distance is only a number of kilometres. It was never a number of hearts.</p>
+    <p class="l">Wherever you are tonight, my heart is already there, sitting quietly beside you.</p>
+    <p class="l">However far away, I'm right here.</p>
+  </section>
+
+  <footer class="sign l" id="sign">
+    <span class="rule" aria-hidden="true"></span>
+    <p>made by mohnad 💗✨</p>
+  </footer>
+</div>
+
+<!-- Music player -->
+<div class="player" id="player" hidden>
+  <button class="pbtn" id="pbtn" type="button" aria-label="Play music"><svg viewBox="0 0 24 24" width="16" height="16"><path id="picon" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+  <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="pinfo"><small>now playing</small><b id="ptitle">However Far Away</b><em id="pnote" role="status" aria-live="polite"></em></div>
+  <label class="pvol"><span class="sr">Volume</span><input id="pvol" type="range" min="0" max="1" step="0.01" value="0.7"></label>
+</div>
+
+<audio id="music" preload="metadata"></audio>
+<script src="js/main.js?v=6.0"></script>
+<script type="module" src="js/src/scene3d.src.js?v=6.0" onerror="var r=document.documentElement;r.classList.remove('gl-pending');r.classList.add('nogl')"></script>
+<script type="module" src="js/garden.src.js?v=6.0" onerror="window.__gardenFailed=1"></script>
+<script>
+setTimeout(function(){ if(!window.__garden){ var f=document.getElementById('gardenFallback'); if(f){f.hidden=false;} var c=document.getElementById('gardenCanvas'); if(c){c.style.display='none';} } }, 9000);
+</script>
+</body>
+</html>
