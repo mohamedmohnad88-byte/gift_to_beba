@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#14081a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314081a'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f4b6cb'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=6.5">
+<link rel="stylesheet" href="css/style.css?v=6.6">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body class="is-closed">
@@ -137,31 +137,62 @@
     <p class="eyebrow">for the girl with a book and a cup</p>
     <h3 class="band-title">Your corner</h3>
     <div class="nook-art" aria-hidden="true">
-      <svg viewBox="0 0 300 210" role="img" aria-label="A stack of books, a cup of coffee and a candle">
+      <svg viewBox="0 0 340 230" role="img" aria-label="A stack of books, a cup of coffee and a candle">
         <defs>
-          <linearGradient id="nk-glow" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f2b3c8" stop-opacity=".35"/><stop offset="1" stop-color="#f2b3c8" stop-opacity="0"/></linearGradient>
+          <radialGradient id="nk-warm" cx="50%" cy="60%" r="60%">
+            <stop offset="0" stop-color="#f6c9a8" stop-opacity=".38"/>
+            <stop offset=".55" stop-color="#e79ab8" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#e79ab8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="nk-b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a45d86"/><stop offset="1" stop-color="#7b3c62"/></linearGradient>
+          <linearGradient id="nk-b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d995ae"/><stop offset="1" stop-color="#b06f8d"/></linearGradient>
+          <linearGradient id="nk-b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b9c9"/><stop offset="1" stop-color="#c98ba6"/></linearGradient>
+          <linearGradient id="nk-b4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f6aa8"/><stop offset="1" stop-color="#6b4a83"/></linearGradient>
+          <linearGradient id="nk-cup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6ec"/><stop offset="1" stop-color="#e6d3c4"/></linearGradient>
+          <linearGradient id="nk-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#fff2c4"/></linearGradient>
         </defs>
-        <ellipse cx="150" cy="186" rx="118" ry="16" fill="#1b0a24" opacity=".55"/>
-        <rect x="52" y="152" width="112" height="16" rx="4" fill="#7c3f6a"/>
-        <rect x="60" y="136" width="118" height="16" rx="4" fill="#9b5a86"/>
-        <rect x="48" y="120" width="104" height="16" rx="4" fill="#c47fa4"/>
-        <rect x="66" y="106" width="96" height="14" rx="4" fill="#e0a9bf"/>
+        <ellipse cx="170" cy="150" rx="150" ry="96" fill="url(#nk-warm)"/>
+        <ellipse cx="160" cy="206" rx="120" ry="13" fill="#14061a" opacity=".5"/>
+        <!-- books -->
         <g>
-          <path d="M196 154 h44 a6 6 0 0 1 6 6 v14 a10 10 0 0 1 -10 10 h-36 a10 10 0 0 1 -10 -10 v-14 a6 6 0 0 1 6 -6Z" fill="#f7ede3"/>
-          <path d="M246 160 q14 2 14 12 t-14 10" fill="none" stroke="#f7ede3" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="218" cy="155" rx="22" ry="5" fill="#6b3b2e"/>
+          <rect x="30" y="176" width="128" height="17" rx="4" fill="url(#nk-b4)"/>
+          <rect x="152" y="179" width="7" height="11" rx="1.5" fill="#f7ede3" opacity=".85"/>
+          <rect x="24" y="158" width="140" height="17" rx="4" fill="url(#nk-b1)"/>
+          <rect x="158" y="161" width="7" height="11" rx="1.5" fill="#f7ede3" opacity=".9"/>
+          <rect x="38" y="141" width="118" height="16" rx="4" fill="url(#nk-b2)"/>
+          <rect x="150" y="144" width="7" height="10" rx="1.5" fill="#f7ede3" opacity=".9"/>
+          <rect x="32" y="125" width="106" height="15" rx="4" fill="url(#nk-b3)"/>
+          <rect x="132" y="128" width="7" height="9" rx="1.5" fill="#fff6ec" opacity=".95"/>
+          <rect x="46" y="117" width="92" height="8" rx="3" fill="#f0cfdc" opacity=".9"/>
+          <g stroke="#6d3355" stroke-width="1" opacity=".5"><path d="M40 166 h60"/><path d="M40 184 h50"/></g>
         </g>
-        <g class="steam" stroke="#f7ede3" stroke-width="2" fill="none" stroke-linecap="round" opacity=".45">
-          <path d="M210 148 q-6 -10 0 -18 q6 -8 0 -16"/>
-          <path d="M224 148 q6 -10 0 -18 q-6 -8 0 -16"/>
-        </g>
+        <!-- cup + saucer -->
         <g>
-          <rect x="252" y="132" width="18" height="38" rx="4" fill="#efe0d0"/>
-          <rect x="255" y="126" width="12" height="8" rx="2" fill="#f7ede3"/>
-          <path d="M261 126 q-6 -14 0 -22 q6 8 0 22Z" fill="#f2b3c8" opacity=".85"/>
+          <ellipse cx="252" cy="192" rx="46" ry="9" fill="#1a0a22" opacity=".45"/>
+          <ellipse cx="252" cy="188" rx="44" ry="9" fill="#f7ede3" opacity=".92"/>
+          <path d="M222 148 h60 v22 a30 18 0 0 1 -60 0Z" fill="url(#nk-cup)"/>
+          <ellipse cx="252" cy="149" rx="30" ry="8.5" fill="#f7ede3"/>
+          <ellipse cx="252" cy="149" rx="25" ry="6.6" fill="#5b3221"/>
+          <ellipse cx="245" cy="147" rx="7" ry="2" fill="#7a4a33" opacity=".7"/>
+          <path d="M282 152 q17 3 17 13 t-17 12" fill="none" stroke="#f2e2d4" stroke-width="5.5" stroke-linecap="round"/>
+          <g class="steam" stroke="#f7ede3" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".5">
+            <path d="M240 138 q-7 -11 0 -20 q7 -9 0 -17"/>
+            <path d="M258 138 q7 -11 0 -20 q-7 -9 0 -17"/>
+          </g>
         </g>
-        <ellipse cx="261" cy="106" rx="42" ry="46" fill="url(#nk-glow)"/>
-        <ellipse cx="218" cy="128" rx="34" ry="30" fill="url(#nk-glow)"/>
+        <!-- candle -->
+        <g>
+          <rect x="176" y="146" width="24" height="34" rx="5" fill="#f6e6d0" opacity=".95"/>
+          <rect x="176" y="146" width="24" height="10" rx="5" fill="#fdf6ec" opacity=".9"/>
+          <ellipse cx="188" cy="147" rx="12" ry="4" fill="#e8cdb4"/>
+          <rect x="187" y="134" width="2" height="9" rx="1" fill="#5b4a3a"/>
+          <path d="M188 124 q7 8 0 14 q-7 -6 0 -14Z" fill="url(#nk-flame)"/>
+          <ellipse cx="188" cy="132" rx="20" ry="22" fill="url(#nk-warm)" opacity=".9"/>
+        </g>
+        <!-- little flowers on the books -->
+        <g fill="#f2b3c8" opacity=".95">
+          <circle cx="118" cy="118" r="3.4"/><circle cx="124" cy="113" r="2.6"/><circle cx="112" cy="113" r="2.6"/><circle cx="118" cy="111" r="1.6" fill="#ffe7a8"/>
+        </g>
       </svg>
     </div>
     <p class="l">A stack of books, a cup still warm, and an hour that belongs to no one else.</p>
@@ -211,9 +242,9 @@
 </div>
 
 <audio id="music" preload="metadata"></audio>
-<script src="js/main.js?v=6.5"></script>
-<script type="module" src="js/src/scene3d.src.js?v=6.5" onerror="var r=document.documentElement;r.classList.remove('gl-pending');r.classList.add('nogl')"></script>
-<script type="module" src="js/garden.src.js?v=6.5" onerror="window.__gardenFailed=1"></script>
+<script src="js/main.js?v=6.6"></script>
+<script type="module" src="js/src/scene3d.src.js?v=6.6" onerror="var r=document.documentElement;r.classList.remove('gl-pending');r.classList.add('nogl')"></script>
+<script type="module" src="js/garden.src.js?v=6.6" onerror="window.__gardenFailed=1"></script>
 <script>
 setTimeout(function(){ if(!window.__garden){ var f=document.getElementById('gardenFallback'); if(f){f.hidden=false;} var c=document.getElementById('gardenCanvas'); if(c){c.style.display='none';} } }, 9000);
 </script>
