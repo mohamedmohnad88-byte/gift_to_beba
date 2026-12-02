@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>the gold room · for Beba</title>
+<meta name="theme-color" content="#0a0b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230a0b0a'/%3E%3Cpath d='M16 8l3 8-3 8-3-8z' fill='%23d8b26a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root{
+  --gold:#d8b26a;--gold-2:#f0d9a8;--gold-3:rgba(216,178,106,.45);--gold-4:rgba(216,178,106,.16);
+  --ink:#080907;--emerald:#0c1a15;--ivory:#f4ead6;--ivory-2:rgba(244,234,214,.72);
+  --display:"Cormorant Garamond",Georgia,serif;--sans:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{min-height:100vh;font-family:var(--display);color:var(--ivory);overflow-x:hidden;
+  background:
+    radial-gradient(120% 70% at 50% -10%,rgba(216,178,106,.16),transparent 60%),
+    radial-gradient(90% 60% at 50% 110%,rgba(12,40,32,.85),transparent 70%),
+    linear-gradient(180deg,#0a0c0a 0%,#080a08 45%,#060806 100%);
+  -webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* deco sunburst behind the title */
+.burst{position:fixed;left:50%;top:-12vh;width:170vmax;height:170vmax;transform:translateX(-50%);z-index:0;pointer-events:none;opacity:.5}
+.burst svg{width:100%;height:100%;animation:spin 240s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.motes{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.motes i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--gold-2);opacity:.5;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.6}100%{transform:translateY(-70vh) scale(1);opacity:0}}
+
+/* the room */
+.room{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:clamp(26px,6vw,64px) clamp(16px,5vw,40px) clamp(40px,8vw,72px);
+  animation:fade 1.8s var(--ease) both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+
+.frame{position:relative;padding:clamp(20px,5vw,44px) clamp(16px,4.5vw,40px);border:1px solid var(--gold-3);
+  background:linear-gradient(180deg,rgba(216,178,106,.05),rgba(216,178,106,.015) 40%,rgba(12,26,21,.35));
+  box-shadow:0 40px 120px -50px rgba(0,0,0,.9),inset 0 0 60px rgba(216,178,106,.05)}
+.frame::before{content:"";position:absolute;inset:7px;border:1px solid var(--gold-4);pointer-events:none}
+.corner{position:absolute;width:16px;height:16px;border:1px solid var(--gold-3)}
+.corner.tl{left:14px;top:14px;border-right:0;border-bottom:0}
+.corner.tr{right:14px;top:14px;border-left:0;border-bottom:0}
+.corner.bl{left:14px;bottom:14px;border-right:0;border-top:0}
+.corner.br{right:14px;bottom:14px;border-left:0;border-top:0}
+
+.kicker{font:500 clamp(.5rem,2.2vw,.6rem)/1 var(--sans);letter-spacing:.52em;text-transform:uppercase;color:var(--gold);text-align:center;padding-left:.52em;opacity:.9}
+h1{position:relative;margin-top:clamp(18px,4vw,30px);text-align:center;font:italic 400 clamp(2.7rem,11vw,5.2rem)/1 var(--display);letter-spacing:-.01em;color:var(--ivory);text-shadow:0 0 70px rgba(216,178,106,.35)}
+h1 span{background:linear-gradient(100deg,#f6e6c2 0%,#d8b26a 30%,#fff8e8 45%,#d8b26a 60%,#f6e6c2 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 9s ease-in-out infinite}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:clamp(22px,5vw,34px) auto 0;max-width:320px}
+.divider i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-3),transparent)}
+.divider b{width:9px;height:9px;border:1px solid var(--gold);transform:rotate(45deg);box-shadow:0 0 14px rgba(216,178,106,.6)}
+
+/* the portrait in an arch */
+.arch{position:relative;width:min(64vw,258px);margin:clamp(26px,6vw,44px) auto 0;padding:10px;
+  border:1px solid var(--gold-3);border-radius:130px 130px 6px 6px;background:linear-gradient(180deg,rgba(216,178,106,.12),rgba(12,26,21,.5))}
+.arch::after{content:"";position:absolute;inset:5px;border:1px solid var(--gold-4);border-radius:126px 126px 4px 4px;pointer-events:none}
+.arch img{display:block;width:100%;height:auto;aspect-ratio:1/1.12;object-fit:cover;border-radius:122px 122px 3px 3px;filter:sepia(.18) saturate(1.05) contrast(1.02)}
+.arch .halo{position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,rgba(216,178,106,.35),transparent 72%);filter:blur(18px);z-index:-1;animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08);opacity:.8}}
+
+.verse{margin:clamp(28px,6vw,44px) auto 0;max-width:34ch;text-align:center}
+.verse p{font:400 clamp(1.2rem,4.6vw,1.55rem)/1.62 var(--display);color:var(--ivory);margin-top:clamp(18px,4vw,26px);text-wrap:balance}
+.verse p:first-child{margin-top:0}
+.verse em{font-style:italic;color:var(--gold-2)}
+.rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:clamp(30px,6vw,44px) auto 0;max-width:200px}
+.rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-3),transparent)}
+.rule svg{width:14px;height:14px;fill:var(--gold)}
+.sig{margin-top:clamp(18px,4vw,26px);text-align:center;font:italic 400 clamp(1.3rem,5vw,1.7rem)/1.2 var(--display);color:var(--gold-2);letter-spacing:.02em}
+.foot{margin-top:clamp(26px,6vw,40px);text-align:center}
+.back{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border:1px solid var(--gold-4);border-radius:2px;text-decoration:none;
+  font:500 .54rem/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);padding-left:calc(24px + .42em);transition:background .5s,border-color .5s,color .5s,transform .5s var(--ease)}
+.back:hover{background:rgba(216,178,106,.1);border-color:var(--gold-3);color:var(--gold-2);transform:translateY(-1px)}
+.back i{width:16px;height:1px;background:currentColor;display:block}
+.note{margin-top:16px;font:italic 400 .95rem/1.5 var(--display);color:rgba(244,234,214,.45)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="burst" aria-hidden="true">
+  <svg viewBox="-200 -200 400 400">
+    <g stroke="#d8b26a" stroke-width="0.6" opacity=".35">
+      <g id="rays"></g>
+    </g>
+  </svg>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="motes" id="motes" aria-hidden="true"></div>
+
+<main class="room">
+  <div class="frame">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <p class="kicker">the gold room</p>
+    <h1><span>For you, Beba</span></h1>
+    <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
+
+    <div class="arch">
+      <div class="halo" aria-hidden="true"></div>
+      <img src="../assets/beba_photo.png" alt="Beba" width="1254" height="1254" decoding="async">
+    </div>
+
+    <div class="verse">
+      <p>Some rooms are built of marble. This one is built of the way I think about you.</p>
+      <p>There's a book open on the table and coffee going cold, because you were reading.</p>
+      <p><em>Sit down. Stay as long as you like.</em></p>
+    </div>
+
+    <div class="rule" aria-hidden="true">
+      <i></i>
+      <svg viewBox="0 0 24 24"><path d="M12 21c-5.2-5-8-8-8-11.6A4.4 4.4 0 0 1 12 6a4.4 4.4 0 0 1 8 3.4C20 13 17.2 16 12 21Z"/></svg>
+      <i></i>
+    </div>
+    <p class="sig">however far away, I'm in this room with you</p>
+
+    <div class="foot">
+      <a class="back" href="index.html"><i></i>back to the garden</a>
+      <p class="note">you found the door ♡</p>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  // deco sunburst
+  var g = document.getElementById('rays'), NS = 'http://www.w3.org/2000/svg', n = 48;
+  for (var i = 0; i < n; i++) {
+    var a = (i / n) * Math.PI * 2, l = document.createElementNS(NS, 'line');
+    l.setAttribute('x1', 0); l.setAttribute('y1', 0);
+    l.setAttribute('x2', Math.cos(a) * 190); l.setAttribute('y2', Math.sin(a) * 190);
+    l.setAttribute('opacity', i % 2 ? 0.45 : 1);
+    g.appendChild(l);
+  }
+  // dust motes
+  var box = document.getElementById('motes');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (var k = 0; k < 26; k++) {
+      var m = document.createElement('i');
+      m.style.left = Math.random() * 100 + '%';
+      m.style.top = (60 + Math.random() * 45) + '%';
+      m.style.animationDuration = (9 + Math.random() * 12) + 's';
+      m.style.animationDelay = (-Math.random() * 14) + 's';
+      m.style.opacity = 0.15 + Math.random() * 0.4;
+      box.appendChild(m);
+    }
+  }
+})();
+</script>
+</body>
+</html>
