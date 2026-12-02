@@ -75,16 +75,16 @@ function start() {
   pool.rotation.x = -Math.PI / 2; pool.position.y = 0.004; scene.add(pool);
 
   /* ---------- grass ---------- */
-  const GN = 260, gg = new THREE.ConeGeometry(0.017, 0.24, 4, 1);
-  gg.translate(0, 0.15, 0);
-  const grass = new THREE.InstancedMesh(gg, mat(0x4d2d56, { flat: true, ei: 0.3 }), GN);
+  const GN = 300, gg = new THREE.ConeGeometry(0.007, 0.17, 3, 1);
+  gg.translate(0, 0.085, 0);
+  const grass = new THREE.InstancedMesh(gg, mat(0xffffff, { flat: true, ei: 0.45, rough: 1 }), GN);
   grass.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   const d0 = new THREE.Object3D();
   const blades = [];
   for (let i = 0; i < GN; i++) {
-    const a = rnd(0, Math.PI * 2), r = 0.85 + Math.sqrt(Math.random()) * 3.9;
-    blades.push({ x: Math.cos(a) * r, z: Math.sin(a) * r * 0.75, s: rnd(0.6, 1.5), rot: rnd(0, 6.3), ph: rnd(0, 6.3), lean: rnd(-0.18, 0.18) });
-    grass.setColorAt(i, new THREE.Color().setHSL(rnd(0.31, 0.42), 0.34, rnd(0.26, 0.4)));
+    const a = rnd(0, Math.PI * 2), r = 1.15 + Math.sqrt(Math.random()) * 3.6;
+    blades.push({ x: Math.cos(a) * r, z: Math.sin(a) * r * 0.78, s: rnd(0.5, 1.25), rot: rnd(0, 6.3), ph: rnd(0, 6.3), lean: rnd(-0.22, 0.22) });
+    grass.setColorAt(i, new THREE.Color().setHSL(rnd(0.32, 0.44), 0.42, rnd(0.42, 0.6)));
   }
   grass.instanceColor.needsUpdate = true;
   scene.add(grass);
@@ -206,10 +206,10 @@ function start() {
   addPet(bunny(0xf7ece0), -0.95, 0.2, 1.18, 0.5);
   addPet(bunny(0xf0d9d2), 0.55, 0.5, 1.05, 0.42);
   addPet(cat(0xe8a86e), 0.1, -0.45, 1.22, 0.34, 0.9);
-  addPet(cat(0xb9b3c8), 1.65, -0.4, 1.1, 0.3, 0.9);
+  addPet(cat(0xb9b3c8), 1.5, -0.2, 1.1, 0.3, 0.9);
 
   /* ---------- props: a book and a cup ---------- */
-  const props = new THREE.Group(); props.position.set(1.55, 0, -0.75); props.rotation.y = -0.5; scene.add(props);
+  const props = new THREE.Group(); props.position.set(-1.95, 0, -0.55); props.rotation.y = 0.7; scene.add(props);
   const cover = mat(0x8c4a6e, { rough: 0.75, ei: 0.3 });
   const pages = mat(0xf7ede3, { rough: 0.95, ei: 0.35 });
   const spine = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.055, 0.44), cover); spine.position.y = 0.03; props.add(spine);
@@ -259,9 +259,21 @@ function start() {
   }));
   scene.add(fireflies);
 
-  const PN = 26, pGeo = new THREE.PlaneGeometry(0.055, 0.075);
+  const petalTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g2 = c.getContext('2d');
+    g2.beginPath(); g2.moveTo(32, 4);
+    g2.bezierCurveTo(56, 18, 52, 52, 32, 60);
+    g2.bezierCurveTo(12, 52, 8, 18, 32, 4);
+    g2.closePath();
+    const gr = g2.createLinearGradient(32, 4, 32, 60);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,235,245,.75)');
+    g2.fillStyle = gr; g2.fill();
+    return new THREE.CanvasTexture(c);
+  })();
+  const PN = 26, pGeo = new THREE.PlaneGeometry(0.09, 0.13);
   const petalMesh = new THREE.InstancedMesh(pGeo, new THREE.MeshStandardMaterial({
-    side: THREE.DoubleSide, roughness: 0.7, transparent: true, opacity: 0.9, emissive: 0x3a1030, emissiveIntensity: 0.4
+    map: petalTex, side: THREE.DoubleSide, roughness: 0.75, transparent: true, alphaTest: 0.25, opacity: 0.95, emissive: 0x3a1030, emissiveIntensity: 0.35
   }), PN);
   petalMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   const petals = [];
