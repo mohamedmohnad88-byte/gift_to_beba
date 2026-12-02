@@ -122,22 +122,22 @@ const fx = (() => {
     if (typeof analyser !== 'undefined' && analyser && !audio.paused) {
       analyser.getByteFrequencyData(dataArray);
       ctx.save();
-      ctx.strokeStyle = 'rgba(234, 127, 160, 0.35)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(234, 127, 160, 0.45)';
+      ctx.lineWidth = 3;
+      ctx.lineJoin = 'round';
       ctx.beginPath();
       const sliceWidth = W / dataArray.length;
       let x = 0;
       for (let i = 0; i < dataArray.length; i++) {
         const v = dataArray[i] / 255.0;
-        const y = H - (v * 80);
+        const y = H - (v * 100) - 20; // Slightly higher
         if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        else {
+           const prevY = H - ((dataArray[i-1]/255.0) * 100) - 20;
+           ctx.quadraticCurveTo(x - sliceWidth/2, prevY, x, y);
+        }
         x += sliceWidth;
       }
-      ctx.lineTo(W, H);
-      ctx.lineTo(0, H);
-      ctx.fillStyle = 'rgba(249, 217, 225, 0.08)';
-      ctx.fill();
       ctx.stroke();
       ctx.restore();
     }
@@ -260,10 +260,15 @@ async function openGift() {
   await Promise.all(panels.map((p, i) => anim(p, [{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(6deg)', offset: .14 }, { transform: 'rotateX(-100deg)' }], { duration: 1200, delay: i * 170, easing: 'cubic-bezier(.35,.7,.25,1)' })));
   // 4 · the lid lifts with a glow
   const rect = giftEl.getBoundingClientRect();
-  anim(beam, [{ opacity: 0, transform: 'scaleY(.4)' }, { opacity: 1, transform: 'scaleY(1)' }], { duration: 900, easing: 'ease-out' });
+  anim(beam, [{ opacity: 0, transform: 'scaleY(.3)' }, { opacity: 1, transform: 'scaleY(1)' }], { duration: 1000, easing: 'cubic-bezier(.2,.8,.2,1)' });
   anim(lid, [{ transform: 'translate3d(0,0,0)', opacity: 1 }, { transform: 'translate3d(0,-26%,0) rotateZ(-2deg)', offset: .3 }, { transform: `translate3d(${s * .35}px,${-s * 1.2}px,0) rotateZ(24deg) rotateX(-28deg)`, opacity: 0 }], { duration: 1300, easing: 'cubic-bezier(.4,0,.3,1)' });
   await sleep(380);
-  fx.burst(rect); scene.classList.add('cheer');
+  fx.burst(rect); 
+  // Extra magical burst
+  for (let i = 0; i < 3; i++) {
+    setTimeout(() => fx.burst({ left: rect.left + rect.width * Math.random(), top: rect.top + rect.height * 0.3, width: 2, height: 2 }), i * 200);
+  }
+  scene.classList.add('cheer');
   await sleep(1700);
   reveal();
 }
