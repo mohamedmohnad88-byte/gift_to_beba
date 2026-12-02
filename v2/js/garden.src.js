@@ -35,7 +35,8 @@ function start() {
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x1d0b26, 5.5, 13);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 40);
-  camera.position.set(0, 1.08, 3.55);
+  let camZ = 3.55;
+  camera.position.set(0, 1.08, camZ);
 
   /* ---------- lights ---------- */
   scene.add(new THREE.HemisphereLight(0x9c7ad0, 0x2a1030, 1.15));
@@ -336,7 +337,10 @@ function start() {
     const w = stage.clientWidth || 1, h = stage.clientHeight || 1;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = camera.aspect < 0.9 ? 52 : 40;
+    camera.fov = camera.aspect < 0.95 ? 36 : 40;
+    // pull back on narrow screens so the whole meadow fits, never closer than the desktop framing
+    const tanHalf = Math.tan(camera.fov * Math.PI / 360);
+    camZ = Math.min(6.4, Math.max(3.55, 3.1 / (2 * tanHalf * camera.aspect)));
     camera.updateProjectionMatrix();
   }
   size();
@@ -490,7 +494,8 @@ function start() {
     const py = pointer.active ? pointer.ny : Math.cos(t * 0.2) * 0.25;
     camera.position.x = damp(camera.position.x, px * 0.28, 2.2, dt);
     camera.position.y = damp(camera.position.y, 1.08 - py * 0.1, 2.2, dt);
-    camera.lookAt(0, 0.38, 0);
+    camera.position.z = damp(camera.position.z, camZ, 3, dt);
+    camera.lookAt(0, 0.38 + (camZ - 3.55) * 0.11, 0);
 
     warm.intensity = 2.9 + Math.sin(t * 0.9) * 0.35;
     renderer.render(scene, camera);
